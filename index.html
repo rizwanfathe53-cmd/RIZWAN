@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قرآن حفظ ٹریکر | Quran Hifz Tracker</title>
+    <!-- Fonts for Arabic, Urdu and English -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-decor"></div>
+    <div class="background-decor decor-2"></div>
+    
+    <div class="container">
+        <header class="header slide-down">
+            <div class="logo">
+                <i class="fa-solid fa-book-quran gold-text"></i>
+                <h1 class="urdu-text header-title">قرآن حفظ ٹریکر</h1>
+                <p class="subtitle">Personal Hifz Companion</p>
+            </div>
+            <div class="header-actions">
+                <button id="resetBtn" class="glass-btn"><i class="fa-solid fa-rotate-left"></i> ری سیٹ کریں</button>
+            </div>
+        </header>
+
+        <section class="dashboard fade-in">
+            <div class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 class="urdu-text">حفظ شدہ سورتیں</h3>
+                        <div class="stat-value" id="memorizedCount">0</div>
+                        <p class="stat-desc">Memorized Surahs</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel main-progress">
+                    <div class="circular-progress" id="progressCircle">
+                        <div class="progress-value" id="progressPercentage">0%</div>
+                    </div>
+                    <h3 class="urdu-text mt-3">مجموعی پیش رفت</h3>
+                    <p class="stat-desc">Progress</p>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon review-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                    <div class="stat-info">
+                        <h3 class="urdu-text">دہرائی کی ضرورت</h3>
+                        <div class="stat-value" id="reviewCount">0</div>
+                        <p class="stat-desc">Needs Review</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters slide-up">
+            <button class="filter-btn active urdu-text" data-filter="all">تمام</button>
+            <button class="filter-btn urdu-text" data-filter="memorized">حفظ شدہ</button>
+            <button class="filter-btn urdu-text" data-filter="memorizing">یاد کر رہے ہیں</button>
+            <button class="filter-btn urdu-text" data-filter="review">دہرائی</button>
+        </section>
+
+        <section class="surah-container fade-in mt-4">
+            <div id="loadingIndicator" class="loading-state glass-panel">
+                <div class="spinner"></div>
+                <p class="urdu-text mt-3">سورتیں لوڈ ہو رہی ہیں...</p>
+            </div>
+            
+            <div class="search-bar glass-panel mb-4 hidden">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" class="urdu-text" placeholder="سورت کا نام تلاش کریں...">
+            </div>
+
+            <div class="surah-grid" id="surahGrid">
+                <!-- Surahs will be injected here via JS -->
+            </div>
+        </section>
+        
+        <footer>
+            <p class="urdu-text text-muted">اللہ ہمیں قرآن حفظ کرنے اور اس پر عمل کرنے کی توفیق عطا فرمائے۔ آمین</p>
+        </footer>
+    </div>
+
+    <!-- Status Change Modal (Glassmorphism) -->
+    <div id="statusModal" class="modal-overlay hidden">
+        <div class="modal glass-panel slide-up">
+            <div class="modal-header">
+                <h3 class="arabic-text" id="modalSurahName">البقرة</h3>
+                <button class="close-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="urdu-text text-center mb-4">اس سورت کا موجودہ درجہ منتخب کریں:</p>
+                <div class="status-options">
+                    <button class="status-btn status-none urdu-text" data-status="none">شروع نہیں کیا</button>
+                    <button class="status-btn status-memorizing urdu-text" data-status="memorizing">یاد کر رہے ہیں</button>
+                    <button class="status-btn status-memorized urdu-text" data-status="memorized">حفظ ہو گئی</button>
+                    <button class="status-btn status-review urdu-text" data-status="review">دہرائی درکار ہے</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
